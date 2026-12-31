@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.1.0](https://github.com/p-chan/2ch-trip/compare/v4.0.0...v4.1.0) (2026-12-31)
+
+
+### Features
+
+* publish both ESM and CommonJS ([#173](https://github.com/p-chan/2ch-trip/issues/173)) ([da13956](https://github.com/p-chan/2ch-trip/commit/da139568f504f50ca48029207c85d1dfde846106))
+* support non-Node.js runtimes ([#171](https://github.com/p-chan/2ch-trip/issues/171)) ([f0c5dbb](https://github.com/p-chan/2ch-trip/commit/f0c5dbb6b9d41a3abacaecb765b6c317a7135b6c))
+
+
+### Bug Fixes
+
+* **deps:** update dependency encoding-japanese to v2.1.0 ([#106](https://github.com/p-chan/2ch-trip/issues/106)) ([ec21285](https://github.com/p-chan/2ch-trip/commit/ec212853619a30973752fc9c7a3cf89930fdc19b))
+* **deps:** update dependency encoding-japanese to v2.2.0 ([#113](https://github.com/p-chan/2ch-trip/issues/113)) ([d439658](https://github.com/p-chan/2ch-trip/commit/d439658973646d6f8c882821ffdfd278d6cabc04))
+* **deps:** update dependency encoding-japanese to v2.4.0 ([#167](https://github.com/p-chan/2ch-trip/issues/167)) ([d31f6cf](https://github.com/p-chan/2ch-trip/commit/d31f6cf5e51c8b6282cc5610e2b0ffc5a39d56d1))
+
 ## [4.0.0](https://github.com/p-chan/2ch-trip/compare/v3.0.0...v4.0.0) (2023-04-07)
 
 ### Features
