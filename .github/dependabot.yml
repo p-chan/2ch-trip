@@ -1,0 +1,35 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    # `fix` lets release-please release updates of `dependencies`, whose versions are pinned.
+    commit-message:
+      prefix: fix
+      prefix-development: chore
+      include: scope
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+        # CI cannot verify the release actions, so they are merged manually.
+        # Keep in sync with dependabot-auto-merge.yml.
+        exclude-patterns:
+          - actions/create-github-app-token
+          - googleapis/release-please-action
