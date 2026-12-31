@@ -55,7 +55,6 @@
     "@stardust-configs/tsconfig": "0.4.0",
     "@types/encoding-japanese": "2.4.0",
     "@types/node": "20.19.43",
-    "esbuild": "0.28.2",
     "prettier": "3.9.9",
     "rimraf": "6.1.3",
     "standard-version": "9.5.0",

@@ -165,7 +165,7 @@ jobs:
         run: npm install --no-save --no-package-lock ../2ch-trip-*.tgz
         working-directory: e2e
       - name: Bundle
-        run: pnpm exec esbuild e2e/browser.mjs --bundle --platform=browser --outfile=e2e/dist/browser.js
+        run: pnpm exec tsdown --config e2e/tsdown.config.mts
       - name: Test
         run: |
           google-chrome --headless --dump-dom "file://$PWD/e2e/browser.html" | tee result.txt

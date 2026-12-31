@@ -30,9 +30,6 @@ importers:
       '@types/node':
         specifier: 20.19.43
         version: 20.19.43
-      esbuild:
-        specifier: 0.28.2
-        version: 0.28.2
       prettier:
         specifier: 3.9.9
         version: 3.9.9
