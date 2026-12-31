@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+All notable changes to this project will be documented in this file.
 
 ## [4.0.0](https://github.com/p-chan/2ch-trip/compare/v3.0.0...v4.0.0) (2023-04-07)
 
