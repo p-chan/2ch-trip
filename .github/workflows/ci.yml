@@ -108,9 +108,18 @@ jobs:
         run: bun e2e/cjs.cjs
 
   cloudflare-workers:
+    name: cloudflare-workers (Node.js compatibility ${{ matrix.nodejs-compat }})
     needs: build
     timeout-minutes: 5
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Enabled by default for compatibility dates of 2026-08-04 or later
+          - nodejs-compat: enabled
+          - nodejs-compat: disabled
+            args: --compatibility-flags no_nodejs_compat no_nodejs_compat_v2
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -129,9 +138,8 @@ jobs:
         run: npm install --no-save --no-package-lock ../2ch-trip-*.tgz
         working-directory: e2e
       - name: Test
-        # Disable Node.js compatibility, which is enabled by default, to detect dependencies on Node.js
         run: |
-          pnpm exec wrangler dev e2e/worker.mjs --port 8787 --compatibility-date 2026-12-01 --compatibility-flags no_nodejs_compat no_nodejs_compat_v2 &
+          pnpm exec wrangler dev e2e/worker.mjs --port 8787 --compatibility-date 2026-12-01 ${{ matrix.args }} &
           curl --silent --show-error --fail --max-time 10 --retry 30 --retry-delay 1 --retry-max-time 60 --retry-connrefused http://localhost:8787 | tee result.txt
           grep --fixed-strings 'ESM: OK, CommonJS: OK' result.txt
 
