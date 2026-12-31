@@ -38,6 +38,7 @@
   },
   "dependencies": {
     "encoding-japanese": "2.4.0",
+    "js-sha1": "0.9.0",
     "unix-crypt-td-js": "1.1.4"
   },
   "devDependencies": {
