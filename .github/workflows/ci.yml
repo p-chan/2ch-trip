@@ -21,6 +21,14 @@ jobs:
         run: pnpm i
       - name: Build
         run: pnpm build
+      - name: Pack
+        run: npm pack
+      - name: Upload package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: 2ch-trip-*.tgz
+          if-no-files-found: error
 
   lint:
     runs-on: ubuntu-latest
@@ -51,3 +59,114 @@ jobs:
         run: pnpm i
       - name: Test
         run: pnpm test
+
+  node:
+    needs: build
+    timeout-minutes: 5
+    runs-on: ubuntu-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        # The minimum version in `engines`, and all supported versions
+        node-version: [14.0.0, 22, 24, 26]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Download package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+      - name: Install package
+        run: npm install --no-save --no-package-lock ../2ch-trip-*.tgz
+        working-directory: e2e
+      - name: Test ESM
+        run: node e2e/esm.mjs
+      - name: Test CommonJS
+        run: node e2e/cjs.cjs
+
+  bun:
+    needs: build
+    timeout-minutes: 5
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Use Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Download package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+      - name: Install package
+        run: npm install --no-save --no-package-lock ../2ch-trip-*.tgz
+        working-directory: e2e
+      - name: Test ESM
+        run: bun e2e/esm.mjs
+      - name: Test CommonJS
+        run: bun e2e/cjs.cjs
+
+  cloudflare-workers:
+    name: cloudflare-workers (Node.js compatibility ${{ matrix.nodejs-compat }})
+    needs: build
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Enabled by default for compatibility dates of 2026-08-04 or later
+          - nodejs-compat: enabled
+          - nodejs-compat: disabled
+            args: --compatibility-flags no_nodejs_compat no_nodejs_compat_v2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm i
+      - name: Download package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+      - name: Install package
+        run: npm install --no-save --no-package-lock ../2ch-trip-*.tgz
+        working-directory: e2e
+      - name: Test
+        run: |
+          pnpm exec wrangler dev e2e/worker.mjs --port 8787 --compatibility-date 2026-12-01 ${{ matrix.args }} &
+          curl --silent --show-error --fail --max-time 10 --retry 30 --retry-delay 1 --retry-max-time 60 --retry-connrefused http://localhost:8787 | tee result.txt
+          grep --fixed-strings 'ESM: OK, CommonJS: OK' result.txt
+
+  browser:
+    needs: build
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm i
+      - name: Download package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+      - name: Install package
+        run: npm install --no-save --no-package-lock ../2ch-trip-*.tgz
+        working-directory: e2e
+      - name: Bundle
+        run: pnpm exec tsdown --config e2e/tsdown.config.mts
+      - name: Test
+        run: |
+          google-chrome --headless --dump-dom "file://$PWD/e2e/browser.html" | tee result.txt
+          grep --fixed-strings 'ESM: OK, CommonJS: OK' result.txt

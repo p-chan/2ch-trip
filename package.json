@@ -60,7 +60,8 @@
     "standard-version": "9.5.0",
     "tsdown": "0.23.13",
     "typescript": "5.9.3",
-    "vitest": "2.1.9"
+    "vitest": "2.1.9",
+    "wrangler": "4.177.0"
   },
   "packageManager": "pnpm@9.15.9",
   "engines": {
