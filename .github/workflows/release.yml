@@ -15,6 +15,7 @@ jobs:
     runs-on: ubuntu-slim
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
+      sha: ${{ steps.release.outputs.sha }}
     steps:
       # A GitHub App token, unlike GITHUB_TOKEN, lets the release pull request trigger CI.
       - id: app-token
@@ -31,6 +32,8 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
 
+  # If this or the publish job fails, re-run only the failed jobs. Re-running all jobs skips them,
+  # because the release already exists.
   build:
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created }}
@@ -38,7 +41,10 @@ jobs:
     permissions:
       contents: read
     steps:
+      # The run that creates the release may have been triggered by another commit.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.sha }}
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # Do not use the cache, to prevent a poisoned cache from being published.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
