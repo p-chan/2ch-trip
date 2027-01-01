@@ -1,6 +1,6 @@
-import { createTrip } from '2ch-trip'
-import verify from './verify.cjs'
+import { createTrip } from "2ch-trip";
+import verify from "./verify.cjs";
 
-export const result = verify('ESM', createTrip)
+export const result = verify("ESM", createTrip);
 
-console.log(result)
+console.log(result);
