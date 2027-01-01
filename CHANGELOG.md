@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.1.1](https://github.com/p-chan/2ch-trip/compare/v4.1.0...v4.1.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** bump the minor-and-patch group with 3 updates ([#185](https://github.com/p-chan/2ch-trip/issues/185)) ([0d157a8](https://github.com/p-chan/2ch-trip/commit/0d157a8c05a44dc982ab960dbc47c35cdfe77005))
+
 ## [4.1.0](https://github.com/p-chan/2ch-trip/compare/v4.0.0...v4.1.0) (2026-12-31)
 
 
