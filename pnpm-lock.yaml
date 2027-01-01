@@ -24,9 +24,12 @@ importers:
       '@stardust-configs/prettier-config':
         specifier: 0.3.0
         version: 0.3.0(prettier@3.10.3)
-      '@stardust-configs/tsconfig':
-        specifier: 0.4.0
-        version: 0.4.0(typescript@5.9.3)
+      '@tsconfig/node14':
+        specifier: 14.1.10
+        version: 14.1.10
+      '@tsconfig/strictest':
+        specifier: 2.0.9
+        version: 2.0.9
       '@types/encoding-japanese':
         specifier: 2.4.0
         version: 2.4.0
@@ -562,10 +565,11 @@ packages:
     peerDependencies:
       prettier: ^3.0.0
 
-  '@stardust-configs/tsconfig@0.4.0':
-    resolution: {integrity: sha512-yF8GUmcxATNIimDOwggtHlPqAQBsHCZgDIjquMkWPYemW1K3PEiwpMX1WMHhIAi+gXr2Fj05aP3AlO/q+yovRQ==}
-    peerDependencies:
-      typescript: '*'
+  '@tsconfig/node14@14.1.10':
+    resolution: {integrity: sha512-9b+RBUsLHwnJgBsVIpH147+J7MVsP9pU1RvJl1352HkmtnES4AaDJrVd94YhUtNg+NaGyoOejWq5o7T++0wPhg==}
+
+  '@tsconfig/strictest@2.0.9':
+    resolution: {integrity: sha512-CbwIySRXoGapLZYXqQHF15cg0wQImJa25Ynmubb7816vnHqTdQrmQlSbZxkJrrBusHLbF1kFbNVn8XtxmQ3EpQ==}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -1492,9 +1496,9 @@ snapshots:
     dependencies:
       prettier: 3.10.3
 
-  '@stardust-configs/tsconfig@0.4.0(typescript@5.9.3)':
-    dependencies:
-      typescript: 5.9.3
+  '@tsconfig/node14@14.1.10': {}
+
+  '@tsconfig/strictest@2.0.9': {}
 
   '@types/chai@5.2.3':
     dependencies:
