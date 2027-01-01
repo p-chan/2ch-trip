@@ -51,8 +51,6 @@
     "@stardust-configs/prettier-config": "0.3.0",
     "@tsconfig/node14": "14.1.10",
     "@tsconfig/strictest": "2.0.9",
-    "@types/encoding-japanese": "2.4.0",
-    "@types/node": "20.19.43",
     "prettier": "3.10.3",
     "rimraf": "6.1.6",
     "tsdown": "0.23.13",
