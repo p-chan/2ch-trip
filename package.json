@@ -55,7 +55,8 @@
     "rimraf": "6.1.6",
     "tsdown": "0.23.13",
     "typescript": "7.1.2",
-    "vitest": "4.1.12",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
     "wrangler": "4.177.0"
   },
   "packageManager": "pnpm@9.15.9",
