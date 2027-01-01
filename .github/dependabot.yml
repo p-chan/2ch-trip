@@ -34,3 +34,4 @@ updates:
           - actions/create-github-app-token
           - googleapis/release-please-action
           - p-chan/update-node-version
+          - p-chan/update-package-manager

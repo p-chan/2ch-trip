@@ -26,7 +26,8 @@ jobs:
           ) &&
           !contains(steps.metadata.outputs.dependency-names, 'actions/create-github-app-token') &&
           !contains(steps.metadata.outputs.dependency-names, 'googleapis/release-please-action') &&
-          !contains(steps.metadata.outputs.dependency-names, 'p-chan/update-node-version')
+          !contains(steps.metadata.outputs.dependency-names, 'p-chan/update-node-version') &&
+          !contains(steps.metadata.outputs.dependency-names, 'p-chan/update-package-manager')
         run: echo 'auto-merge=true' >> "$GITHUB_OUTPUT"
 
       # A GitHub App token, unlike GITHUB_TOKEN, lets the merge trigger the Release workflow.
