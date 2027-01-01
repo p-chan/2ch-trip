@@ -1,0 +1,9 @@
+saveExact: true
+
+allowBuilds:
+  esbuild: false
+  workerd: false
+
+overrides:
+  # The latest `miniflare` pins a vulnerable version.
+  ws@<8.23.4: 8.23.4
