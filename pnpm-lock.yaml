@@ -30,12 +30,6 @@ importers:
       '@tsconfig/strictest':
         specifier: 2.0.9
         version: 2.0.9
-      '@types/encoding-japanese':
-        specifier: 2.4.0
-        version: 2.4.0
-      '@types/node':
-        specifier: 20.19.43
-        version: 20.19.43
       prettier:
         specifier: 3.10.3
         version: 3.10.3
@@ -576,10 +570,6 @@ packages:
 
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
-
-  '@types/encoding-japanese@2.4.0':
-    resolution: {integrity: sha512-3+DRbiNkPVZ9qcKmRDHwsPl/hA36EBj3r4gGHm0wA1bcVE4/c8X1sHEl0yJ6Uf+1NKwumRbdQI+CPYVv+lOHZA==}
-    deprecated: This is a stub types definition. encoding-japanese provides its own type definitions, so you do not need this installed.
 
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
@@ -1632,10 +1622,6 @@ snapshots:
       assertion-error: 2.0.1
 
   '@types/deep-eql@4.0.2': {}
-
-  '@types/encoding-japanese@2.4.0':
-    dependencies:
-      encoding-japanese: 2.5.0
 
   '@types/estree@1.0.11': {}
 
