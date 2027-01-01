@@ -51,7 +51,7 @@
     "@tsconfig/node14": "14.1.10",
     "@tsconfig/strictest": "2.0.9",
     "oxfmt": "0.85.0",
-    "rimraf": "6.1.6",
+    "rimraf": "6.1.7",
     "tsdown": "0.23.13",
     "typescript": "7.1.2",
     "vite": "8.4.6",
