@@ -11,7 +11,7 @@ npm install 2ch-trip
 or
 
 ```sh
-yarn add 2ch-trip
+pnpm add 2ch-trip
 ```
 
 ## Usage
