@@ -1,0 +1,81 @@
+name: Update Node.js
+
+on:
+  schedule:
+    # All updates
+    - cron: "23 0 1 * *"
+    # Security updates only. Keep in sync with the condition of the `target` step.
+    - cron: "23 0 2-31 * *"
+  # All updates. If a minor or patch update makes the major pull request conflict, run this to recreate it.
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      pull-requests: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - update-types: minor, patch
+            branch: update-node-version
+          - update-types: major
+            branch: update-node-version-major
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: update
+        uses: p-chan/update-node-version@bf1243ad3fc568ba8f101d0d0080d5f74ee6c782 # v0.6.0
+        with:
+          track: lts
+          update-types: ${{ matrix.update-types }}
+          pull-request-branch: ${{ matrix.branch }}
+
+      - id: target
+        if: github.event.schedule != '23 0 2-31 * *' || steps.update.outputs.security == 'true'
+        run: echo 'pull-request=true' >> "$GITHUB_OUTPUT"
+
+      # A GitHub App token, unlike GITHUB_TOKEN, lets the pull request trigger CI without approval.
+      # The private key is stored in both the Actions secrets and the Dependabot secrets.
+      - id: app-token
+        if: steps.target.outputs.pull-request == 'true'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.DEPENDENCIES_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DEPENDENCIES_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      # Without an update, this closes the pull request that is no longer needed.
+      - id: pull-request
+        if: steps.target.outputs.pull-request == 'true'
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          branch: ${{ matrix.branch }}
+          delete-branch: true
+          title: ${{ steps.update.outputs.title }}
+          commit-message: ${{ steps.update.outputs.title }}
+          body: ${{ steps.update.outputs.body }}
+
+      # Major updates are merged manually.
+      - if: >-
+          steps.target.outputs.pull-request == 'true' &&
+          (
+            steps.update.outputs.update-type == 'minor' ||
+            steps.update.outputs.update-type == 'patch'
+          )
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR_URL: ${{ steps.pull-request.outputs.pull-request-url }}

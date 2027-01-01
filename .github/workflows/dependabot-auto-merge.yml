@@ -16,7 +16,7 @@ jobs:
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
 
       # Only minor and patch are listed, so that updates of an unknown type are not merged.
-      # CI cannot verify the release actions, so they are merged manually.
+      # CI cannot verify the excluded actions, so they are merged manually.
       # Keep them in sync with dependabot.yml.
       - id: target
         if: >-
@@ -25,7 +25,8 @@ jobs:
             steps.metadata.outputs.update-type == 'version-update:semver-patch'
           ) &&
           !contains(steps.metadata.outputs.dependency-names, 'actions/create-github-app-token') &&
-          !contains(steps.metadata.outputs.dependency-names, 'googleapis/release-please-action')
+          !contains(steps.metadata.outputs.dependency-names, 'googleapis/release-please-action') &&
+          !contains(steps.metadata.outputs.dependency-names, 'p-chan/update-node-version')
         run: echo 'auto-merge=true' >> "$GITHUB_OUTPUT"
 
       # A GitHub App token, unlike GITHUB_TOKEN, lets the merge trigger the Release workflow.
