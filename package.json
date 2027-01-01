@@ -36,8 +36,8 @@
   "scripts": {
     "build": "tsdown",
     "clean": "rimraf ./dist",
-    "fix": "prettier --write .",
-    "lint": "prettier --check .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "prebuild": "npm run clean",
     "prepublishOnly": "npm run build",
     "test": "tsc --noEmit && vitest"
@@ -48,10 +48,9 @@
     "unix-crypt-td-js": "1.1.4"
   },
   "devDependencies": {
-    "@stardust-configs/prettier-config": "0.3.0",
     "@tsconfig/node14": "14.1.10",
     "@tsconfig/strictest": "2.0.9",
-    "prettier": "3.10.3",
+    "oxfmt": "0.85.0",
     "rimraf": "6.1.6",
     "tsdown": "0.23.13",
     "typescript": "7.1.2",

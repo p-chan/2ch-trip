@@ -42,8 +42,8 @@ jobs:
           cache: 'pnpm'
       - name: Install dependencies
         run: pnpm i
-      - name: Lint
-        run: pnpm lint
+      - name: Check formatting
+        run: pnpm format:check
 
   test:
     runs-on: ubuntu-latest
