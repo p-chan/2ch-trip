@@ -6,7 +6,7 @@ on:
     - cron: "23 0 1 * *"
     # Security updates only. Keep in sync with the condition of the `target` step.
     - cron: "23 0 2-31 * *"
-  # All updates
+  # All updates. If a minor or patch update makes the major pull request conflict, run this to recreate it.
   workflow_dispatch:
 
 permissions: {}
