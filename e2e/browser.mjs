@@ -1,4 +1,4 @@
-import cjs from './cjs.cjs'
-import { result } from './esm.mjs'
+import cjs from "./cjs.cjs";
+import { result } from "./esm.mjs";
 
-document.body.textContent = `${result}, ${cjs.result}`
+document.body.textContent = `${result}, ${cjs.result}`;

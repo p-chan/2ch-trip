@@ -10,11 +10,15 @@
   ],
   "homepage": "https://github.com/p-chan/2ch-trip#readme",
   "bugs": {
-    "email": "hello@0x50.io",
-    "url": "https://github.com/p-chan/2ch-trip/issues"
+    "url": "https://github.com/p-chan/2ch-trip/issues",
+    "email": "hello@0x50.io"
   },
   "license": "MIT",
   "author": "P-Chan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/p-chan/2ch-trip.git"
+  },
   "files": [
     "dist"
   ],
@@ -28,10 +32,6 @@
       "default": "./dist/index.mjs"
     },
     "./package.json": "./package.json"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/p-chan/2ch-trip.git"
   },
   "scripts": {
     "build": "tsdown",
@@ -58,8 +58,8 @@
     "vitest": "5.1.2",
     "wrangler": "4.177.0"
   },
-  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=14"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }
