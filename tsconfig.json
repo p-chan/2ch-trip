@@ -1,10 +1,9 @@
 {
-  "extends": "@stardust-configs/tsconfig/node18.json",
+  // The minimum version in `engines`
+  "extends": ["@tsconfig/node14/tsconfig.json", "@tsconfig/strictest/tsconfig.json"],
   "compilerOptions": {
-    "baseUrl": "./",
-    "declaration": true,
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "outDir": "./dist"
-  }
+    // `src` also runs on non-Node.js runtimes, so it must not use the Node.js globals.
+    "types": []
+  },
+  "include": ["src", "tsdown.config.mts", "e2e/tsdown.config.mts"]
 }
