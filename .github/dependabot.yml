@@ -28,8 +28,9 @@ updates:
         update-types:
           - minor
           - patch
-        # CI cannot verify the release actions, so they are merged manually.
+        # CI cannot verify these actions, so they are merged manually.
         # Keep in sync with dependabot-auto-merge.yml.
         exclude-patterns:
           - actions/create-github-app-token
           - googleapis/release-please-action
+          - p-chan/update-node-version
